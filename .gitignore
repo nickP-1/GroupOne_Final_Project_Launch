@@ -1,13 +1,9 @@
-# Python
+# Python cache files
 __pycache__/
 *.py[cod]
 
-# Django database
-db.sqlite3
-
-# Virtual environments
+# Virtual environment
 venv/
-.venv/
 
-# Environment variables
-.env
+# Local Django database
+db.sqlite3
