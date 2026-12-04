@@ -1,7 +1,20 @@
+
 from django.db import models
 
 
-class PokemonCard(models.Model):
+class TradingCard(models.Model):
+
+    GAME_CHOICES = [
+        ("pokemon", "Pokémon"),
+        ("magic", "Magic: The Gathering"),
+    ]
+
+    game = models.CharField(
+        max_length=20,
+        choices=GAME_CHOICES,
+        default="pokemon"
+    )
+
     name = models.CharField(max_length=100)
     rarity = models.CharField(max_length=50)
     set_name = models.CharField(max_length=100)
@@ -10,12 +23,19 @@ class PokemonCard(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2)
     quantity = models.PositiveIntegerField(default=0)
     description = models.TextField(blank=True)
+    image_url = models.URLField(blank=True)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "set_name", "card_number", "condition"],
-                name="unique_pokemon_card"
+                fields=[
+                    "game",
+                    "name",
+                    "set_name",
+                    "card_number",
+                    "condition"
+                ],
+                name="unique_trading_card"
             )
         ]
 
