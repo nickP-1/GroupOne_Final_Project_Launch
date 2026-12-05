@@ -1,19 +1,20 @@
 from django import forms
 from django.contrib import admin
 
-from .models import PokemonCard
+from .models import TradingCard
 from .services import add_or_update_card
 
 
-class PokemonCardAdminForm(forms.ModelForm):
+class TradingCardAdminForm(forms.ModelForm):
 
     class Meta:
-        model = PokemonCard
+        model = TradingCard
         fields = "__all__"
 
     def validate_constraints(self):
         if self.instance.pk is None:
             required_fields = [
+                "game",
                 "name",
                 "set_name",
                 "card_number",
@@ -25,7 +26,8 @@ class PokemonCardAdminForm(forms.ModelForm):
                 and self.cleaned_data[field] is not None
                 for field in required_fields
             ):
-                duplicate_exists = PokemonCard.objects.filter(
+                duplicate_exists = TradingCard.objects.filter(
+                    game=self.cleaned_data["game"],
                     name=self.cleaned_data["name"],
                     set_name=self.cleaned_data["set_name"],
                     card_number=self.cleaned_data["card_number"],
@@ -38,9 +40,9 @@ class PokemonCardAdminForm(forms.ModelForm):
         super().validate_constraints()
 
 
-@admin.register(PokemonCard)
-class PokemonCardAdmin(admin.ModelAdmin):
-    form = PokemonCardAdminForm
+@admin.register(TradingCard)
+class TradingCardAdmin(admin.ModelAdmin):
+    form = TradingCardAdminForm
 
     def save_model(self, request, obj, form, change):
         if not change:

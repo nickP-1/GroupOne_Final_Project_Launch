@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trading Card Inventory</title>
+</head>
+<body>
+    <h1>Trading Card Inventory</h1>
+
+    {% for card in cards %}
+        <div>
+            <h2>{{ card.name }}</h2>
+            <p>Game: {{ card.get_game_display }}</p>
+            <p>Set: {{ card.set_name }}</p>
+            <p>Card Number: {{ card.card_number }}</p>
+            <p>Rarity: {{ card.rarity }}</p>
+            <p>Condition: {{ card.condition }}</p>
+            <p>Price: ${{ card.price }}</p>
+            <p>Quantity: {{ card.quantity }}</p>
+
+            {% if card.image_url %}
+                <img src="{{ card.image_url }}" alt="{{ card.name }}" width="150">
+            {% endif %}
+        </div>
+        <hr>
+    {% empty %}
+        <p>No cards found in inventory.</p>
+    {% endfor %}
+</body>
+</html>

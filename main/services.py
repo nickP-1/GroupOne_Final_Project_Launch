@@ -1,11 +1,13 @@
+
 from django.db import transaction
 
-from .models import PokemonCard
+from .models import TradingCard
 
 
 @transaction.atomic
 def add_or_update_card(card):
-    existing_card = PokemonCard.objects.filter(
+    existing_card = TradingCard.objects.filter(
+        game=card.game,
         name=card.name,
         set_name=card.set_name,
         card_number=card.card_number,
@@ -19,3 +21,11 @@ def add_or_update_card(card):
 
     card.save()
     return card
+
+def get_inventory(game=None):
+    inventory = TradingCard.objects.all()
+
+    if game:
+        inventory = inventory.filter(game=game)
+
+    return inventory.order_by("game", "name")

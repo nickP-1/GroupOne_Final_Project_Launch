@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Card Details</title>
+</head>
+<body>
+    <h1>{{ card.name }}</h1>
+
+    <p>Game: {{ card.get_game_display }}</p>
+    <p>Rarity: {{ card.rarity }}</p>
+    <p>Set: {{ card.set_name }}</p>
+    <p>Card Number: {{ card.card_number }}</p>
+    <p>Condition: {{ card.condition }}</p>
+    <p>Price: ${{ card.price }}</p>
+    <p>Quantity: {{ card.quantity }}</p>
+    <p>Description: {{ card.description }}</p>
+
+    {% if card.image_url %}
+        <img src="{{ card.image_url }}" alt="{{ card.name }}" width="200">
+    {% endif %}
+</body>
+</html>
