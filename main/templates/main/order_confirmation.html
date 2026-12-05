@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation | Cards Emporium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'images/css/inventoryStyle.css' %}">
+</head>
+
+<body>
+
+<header>
+    <h1>Cards Emporium</h1>
+    <p>Order Confirmation</p>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'inventory' %}">Inventory</a>
+        <a href="{% url 'cart' %}">Shopping Cart</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Thank You for Your Order!</h2>
+
+    <p>Your order has been successfully placed.</p>
+
+    <h3>Order Information</h3>
+
+    <p><strong>Order Number:</strong> {{ order.order_number }}</p>
+    <p><strong>Customer:</strong> {{ order.user.username }}</p>
+    <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+    <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+
+    <h3>Purchased Items</h3>
+
+    <div class="inventory">
+        {% for item in order.items.all %}
+            <div class="card">
+                <h2>{{ item.card.name }}</h2>
+
+                <p>Game: {{ item.card.get_game_display }}</p>
+                <p>Set: {{ item.card.set_name }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Price Each: ${{ item.price_at_purchase }}</p>
+
+                <p class="price">
+                    Subtotal: ${{ item.price_at_purchase }} x {{ item.quantity }}
+                </p>
+            </div>
+        {% empty %}
+            <p>No items found for this order.</p>
+        {% endfor %}
+    </div>
+
+    <h2 class="price">Order Total: ${{ order.total_price }}</h2>
+
+    <a class="details-link" href="{% url 'inventory' %}">
+        Continue Shopping
+    </a>
+</main>
+
+</body>
+</html>

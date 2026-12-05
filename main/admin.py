@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib import admin
 
-from .models import TradingCard
+from .models import TradingCard, CartItem, Order, OrderItem
 from .services import add_or_update_card
 
 
@@ -44,6 +44,19 @@ class TradingCardAdminForm(forms.ModelForm):
 class TradingCardAdmin(admin.ModelAdmin):
     form = TradingCardAdminForm
 
+    list_display = (
+        "name",
+        "game",
+        "set_name",
+        "rarity",
+        "condition",
+        "price",
+        "quantity",
+    )
+
+    search_fields = ("name", "set_name", "card_number")
+    list_filter = ("game", "rarity", "condition")
+
     def save_model(self, request, obj, form, change):
         if not change:
             saved_card = add_or_update_card(obj)
@@ -53,3 +66,35 @@ class TradingCardAdmin(admin.ModelAdmin):
                 obj.quantity = saved_card.quantity
         else:
             super().save_model(request, obj, form, change)
+
+
+@admin.register(CartItem)
+class CartItemAdmin(admin.ModelAdmin):
+    list_display = ("user", "card", "quantity")
+    search_fields = ("user__username", "card__name")
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = (
+        "order_number",
+        "user",
+        "order_date",
+        "total_price",
+        "status",
+    )
+
+    search_fields = ("order_number", "user__username")
+    list_filter = ("status", "order_date")
+
+
+@admin.register(OrderItem)
+class OrderItemAdmin(admin.ModelAdmin):
+    list_display = (
+        "order",
+        "card",
+        "quantity",
+        "price_at_purchase",
+    )
+
+    search_fields = ("order__order_number", "card__name")
