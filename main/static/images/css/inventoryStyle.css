@@ -1,27 +1,116 @@
+/* ===================================
+   PAGE BACKGROUND
+=================================== */
+
+/* ===================================
+   PAGE BACKGROUND WITH GOLD SHIMMER
+=================================== */
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+
+    background-color: #14532d;
+
+    background-image:
+
+        /* MOVING GOLD SHIMMER */
+        linear-gradient(
+            135deg,
+            transparent 42%,
+            rgba(255, 215, 0, 0.3) 46%,
+            rgba(255, 255, 180, 0.85) 49%,
+            rgba(255, 255, 255, 1) 50%,
+            rgba(255, 255, 180, 0.85) 51%,
+            rgba(255, 215, 0, 0.3) 54%,
+            transparent 58%
+        ),
+
+        /* THREE GREEN STRIPES */
+        repeating-linear-gradient(
+            135deg,
+            #103b24 0px,
+            #103b24 35px,
+            #166534 35px,
+            #166534 70px,
+            #228b45 70px,
+            #228b45 105px
+        );
+
+    background-size:
+        240% 240%,
+        auto;
+
+    background-position:
+        100% 100%,
+        0 0;
+
+    background-repeat:
+        no-repeat,
+        repeat;
+
+    animation: goldGleam 6s linear infinite;
+
+    min-height: 100vh;
     margin: 0;
     padding: 20px;
+    box-sizing: border-box;
 }
 
+
+/* ===================================
+   HEADER
+=================================== */
+
 header {
-    background-color: #222;
+    background-color: #103b24;
     color: white;
     padding: 20px;
     text-align: center;
     margin-bottom: 25px;
+
+    border: 3px solid #ffd700;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
 }
+
+
+/* ===================================
+   NAVIGATION
+=================================== */
 
 nav {
     margin-top: 10px;
 }
 
 nav a {
-    color: white;
+    color: #ffd700;
     margin: 0 10px;
     text-decoration: none;
+    font-weight: bold;
 }
+
+nav a:hover {
+    color: white;
+}
+
+
+/* ===================================
+   PAGE TITLE
+=================================== */
+
+.page-title {
+    color: #ffd700;
+    text-align: center;
+    margin: 30px 0;
+    font-size: 28px;
+    text-shadow: 1px 2px 3px black;
+}
+
+
+/* ===================================
+   INVENTORY GRID
+=================================== */
 
 .inventory {
     display: grid;
@@ -29,13 +118,40 @@ nav a {
     gap: 20px;
 }
 
+
+/* ===================================
+   YELLOW INVENTORY CARDS
+=================================== */
+
 .card {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    background-color: #ffd700;
+    padding: 20px;
+
+    border: 3px solid #d4a900;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     text-align: center;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
+
+
+/* CARD HOVER */
+
+.card:hover {
+    background-color: #ffdf40;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===================================
+   CARD IMAGES
+=================================== */
 
 .card img {
     max-width: 100%;
@@ -43,26 +159,217 @@ nav a {
     object-fit: contain;
 }
 
+
+/* ===================================
+   CARD TITLES
+=================================== */
+
 .card h2 {
-    color: #333;
+    color: #111;
+    font-size: 22px;
 }
 
-.price {
-    color: #16803c;
-    font-weight: bold;
-    font-size: 1.2em;
+
+/* ===================================
+   CARD INFORMATION
+=================================== */
+
+.card-info p {
+    color: black;
+    font-size: 15px;
+    margin: 8px 0;
 }
+
+
+/* ===================================
+   PRICE
+=================================== */
+
+.price {
+    color: #14532d;
+    font-weight: bold;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+
+/* ===================================
+   AVAILABLE QUANTITY
+=================================== */
+
+.available {
+    color: black;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ===================================
+   VIEW DETAILS BUTTON
+=================================== */
 
 .details-link {
     display: inline-block;
-    background: #222;
-    color: white;
+    background-color: #ffd700;
+    color: black;
+
     padding: 10px 15px;
-    border-radius: 5px;
+    border: 2px solid #103b24;
+    border-radius: 8px;
+
     text-decoration: none;
     margin-top: 10px;
+    font-weight: bold;
+    transition: 0.2s ease;
 }
 
 .details-link:hover {
-    background: #444;
+    background-color: #ffbf00;
+    transform: scale(1.05);
+}
+
+
+/* ===================================
+   STOCK CONTROLS
+=================================== */
+
+.stock-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+
+/* QUANTITY AND CART SIDE BY SIDE */
+
+.stock-controls form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* QUANTITY LABEL */
+
+.stock-controls label {
+    color: black;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+
+/* QUANTITY INPUT */
+
+.stock-controls input {
+    width: 55px;
+    padding: 8px;
+    border: 2px solid #d4a900;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 15px;
+}
+
+
+/* ===================================
+   ADD TO CART BUTTON
+=================================== */
+
+.stock-controls button {
+    background-color: #ffd700;
+    color: black;
+
+    border: 2px solid #103b24;
+    border-radius: 8px;
+    padding: 10px 15px;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.stock-controls button:hover {
+    background-color: #ffbf00;
+    transform: scale(1.05);
+}
+
+
+/* ===================================
+   OUT OF STOCK
+=================================== */
+
+.out-of-stock {
+    color: #b00020;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* ===================================
+   MESSAGES
+=================================== */
+
+.message {
+    color: white;
+    background-color: #166534;
+    padding: 12px;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    text-align: center;
+}
+
+
+/* ===================================
+   EMPTY INVENTORY MESSAGE
+=================================== */
+
+.empty-message {
+    color: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+/* ===================================
+   MOBILE SUPPORT
+=================================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .inventory {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===================================
+   GOLD SHIMMER ANIMATION
+=================================== */
+
+@keyframes goldGleam {
+
+    0% {
+        background-position:
+            100% 100%,
+            0 0;
+    }
+
+    100% {
+        background-position:
+            0% 0%,
+            0 0;
+    }
+}
+/* REDUCE ANIMATION WHEN REQUESTED */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+        background-position:
+            center,
+            0 0;
+    }
 }

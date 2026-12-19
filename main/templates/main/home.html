@@ -10,63 +10,84 @@
 <body>
 
 <header>
-    <nav>
-        {% if user.is_authenticated %}
-            <span>Welcome, {{ user.username }}!</span>
-            <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit">Log Out</button>
-            </form>
-        {% else %}
-            <a href="{% url 'login' %}">
-                <button type="button">Log In</button>
-            </a>
+    <div class="header-content">
 
-            <a href="{% url 'signup' %}">
-                <button type="button">Sign Up</button>
-            </a>
-        {% endif %}
-    </nav>
+        <!-- WEBSITE TITLE -->
+        <div class="header-title">
+            <h1>Welcome To Cards Emporium</h1>
+            <p>The Best Trading Card Website Ever!</p>
+        </div>
 
-    <h1>Welcome To Cards Emporium</h1>
-    <p>The Best Trading Card Website Ever!</p>
+        <!-- LOGIN AND SIGNUP BUTTONS -->
+        <nav>
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}!</span>
+
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Log Out</button>
+                </form>
+
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <button type="button">Log In</button>
+                </a>
+
+                <a href="{% url 'signup' %}">
+                    <button type="button">Sign Up</button>
+                </a>
+            {% endif %}
+        </nav>
+
+    </div>
 </header>
 
 <main>
-    <h2 class="username">
-        Hello {% if user.is_authenticated %}
-            {{ user.username }}
-        {% else %}
-            Guest
-        {% endif %}, What Would You Like To Do Today!
-    </h2>
+
+<h2 class="username">
+    Hello {% if user.is_authenticated %}{{ user.username }}{% else %}Guest{% endif %}, What Would You Like To Do Today!
+</h2>
 
     <div class="categories">
 
+        <!-- CART -->
         <a href="{% url 'cart' %}" class="card-section-link">
-        <div class="card-section">
-            <h2>Cart</h2>
-            <p>Check your cart and submit orders.</p>
-        </div>
-    </a>
+            <div class="card-section">
+                <h2>Cart</h2>
+                <p>Check your cart and submit orders.</p>
 
-    <a href="{% url 'inventory' %}" class="card-section-link">
-        <div class="card-section">
-            <h2>Inventory</h2>
-            <p>Browse our available trading cards.</p>
-        </div>
-    </a>
+                <div class="gif-container cart-gif">
+                    <img src="{% static 'images/Cart.gif' %}" alt="Cart">
+                </div>
+            </div>
+        </a>
 
-    <a href="{% url 'order_history' %}" class="card-section-link">
-        <div class="card-section">
-            <h2>Order History</h2>
-            <p>View your previous purchases.</p>
+        <!-- INVENTORY -->
+        <a href="{% url 'inventory' %}" class="card-section-link">
+            <div class="card-section">
+                <h2>Inventory</h2>
+                <p>Browse our available trading cards.</p>
+
+                <div class="gif-container inventory-gif">
+                    <img src="{% static 'images/o17jbi95vihb1.gif' %}" alt="Sol Ring">
+                </div>
+            </div>
+        </a>
+
+        <!-- ORDER HISTORY -->
+        <a href="{% url 'order_history' %}" class="card-section-link">
+            <div class="card-section">
+                <h2>Order History</h2>
+                <p>View your previous purchases.</p>
+
+                <div class="gif-container history-gif">
+                    <img src="{% static 'images/Binder.gif' %}" alt="Binder">
+                </div>
+            </div>
+        </a>
 
     </div>
 
-    <div class="gif-container">
-        <img src="{% static 'images/o17jbi95vihb1.gif' %}" alt="Sol Ring">
-    </div>
 </main>
 
 </body>

@@ -21,6 +21,7 @@
 </header>
 
 <main>
+
     {% if messages %}
         {% for message in messages %}
             <p class="message">{{ message }}</p>
@@ -28,60 +29,100 @@
     {% endif %}
 
     {% if selected_game %}
-        <h2>Filtered Inventory</h2>
+        <h2 class="page-title">Filtered Inventory</h2>
     {% else %}
-        <h2>All Trading Cards</h2>
+        <h2 class="page-title">All Trading Cards</h2>
     {% endif %}
 
     <div class="inventory">
+
         {% for card in cards %}
+
             <div class="card">
+
+                <!-- CARD IMAGE -->
                 {% if card.image_url %}
                     <img src="{{ card.image_url }}" alt="{{ card.name }}">
                 {% endif %}
 
+                <!-- CARD NAME -->
                 <h2>{{ card.name }}</h2>
 
-                <p>Game: {{ card.get_game_display }}</p>
-                <p>Set: {{ card.set_name }}</p>
-                <p>Card Number: {{ card.card_number }}</p>
-                <p>Rarity: {{ card.rarity }}</p>
-                <p>Condition: {{ card.condition }}</p>
+                <!-- CARD INFORMATION -->
+                <div class="card-info">
+                    <p>Game: {{ card.get_game_display }}</p>
+                    <p>Set: {{ card.set_name }}</p>
+                    <p>Card Number: {{ card.card_number }}</p>
+                    <p>Rarity: {{ card.rarity }}</p>
+                    <p>Condition: {{ card.condition }}</p>
+                </div>
 
+                <!-- PRICE -->
                 <p class="price">${{ card.price }}</p>
-                <p>Quantity Available: {{ card.quantity }}</p>
 
+                <!-- AVAILABLE QUANTITY -->
+                <p class="available">
+                    Quantity Available: {{ card.quantity }}
+                </p>
+
+                <!-- VIEW DETAILS -->
                 <a class="details-link"
                    href="{% url 'card_detail' card.id %}">
                     View Details
                 </a>
 
-                {% if card.quantity > 0 %}
-                    <form method="POST" action="{% url 'add_to_cart' card.id %}">
-                        {% csrf_token %}
+                <!-- STOCK AND CART CONTROLS -->
+                <div class="stock-controls">
 
-                        <label for="quantity-{{ card.id }}">Quantity:</label>
-                        <input
-                            type="number"
-                            id="quantity-{{ card.id }}"
-                            name="quantity"
-                            value="1"
-                            min="1"
-                            max="{{ card.quantity }}"
-                            required
-                        >
+                    {% if card.quantity > 0 %}
 
-                        <button type="submit">Add to Cart</button>
-                    </form>
-                {% else %}
-                    <p>Out of Stock</p>
-                {% endif %}
+                        <form method="POST"
+                              action="{% url 'add_to_cart' card.id %}">
+
+                            {% csrf_token %}
+
+                            <label for="quantity-{{ card.id }}">
+                                Quantity:
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity-{{ card.id }}"
+                                name="quantity"
+                                value="1"
+                                min="1"
+                                max="{{ card.quantity }}"
+                                required
+                            >
+
+                            <button type="submit">
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span class="out-of-stock">
+                            Out of Stock
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
             </div>
 
         {% empty %}
-            <p>No cards found in inventory.</p>
+
+            <p class="empty-message">
+                No cards found in inventory.
+            </p>
+
         {% endfor %}
+
     </div>
+
 </main>
 
 </body>

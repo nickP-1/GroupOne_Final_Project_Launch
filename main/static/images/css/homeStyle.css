@@ -1,101 +1,349 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;
+/* ===================================
+   DIAGONAL GREEN STRIPED BACKGROUND
+=================================== */
+
+html {
+    min-height: 100%;
+    background-color: #14532d;
+
+    background-image: repeating-linear-gradient(
+        135deg,
+        #103b24 0px,
+        #103b24 35px,
+        #166534 35px,
+        #166534 70px,
+        #228b45 70px,
+        #228b45 105px
+    );
+
+    background-repeat: repeat;
 }
 
+
+/* ===================================
+   PAGE BACKGROUND AND GOLD SHIMMER
+=================================== */
+
+body {
+    font-family: Arial, sans-serif;
+
+    background-image: linear-gradient(
+        135deg,
+        transparent 42%,
+        rgba(255, 215, 0, 0.3) 46%,
+        rgba(255, 255, 180, 0.85) 49%,
+        rgba(255, 255, 255, 1) 50%,
+        rgba(255, 255, 180, 0.85) 51%,
+        rgba(255, 215, 0, 0.3) 54%,
+        transparent 58%
+    );
+
+    background-size: 240% 240%;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+
+    animation: goldGleam 6s linear infinite;
+
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
 header {
-    background-color: #222;
+    background-color: #103b24;
     color: white;
     padding: 20px;
     text-align: center;
     margin-bottom: 25px;
-    border-radius: 8px;
+    border: 3px solid #ffd700;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
 }
 
-header h1 {
+
+/* HEADER LAYOUT */
+
+.header-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    width: 100%;
+    min-height: 120px;
+    gap: 10px;
+}
+
+
+/* CENTER WEBSITE TITLE */
+
+.header-title {
+    grid-column: 2;
+    text-align: center;
+}
+
+.header-title h1 {
+    color: #ffd700;
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.header-title p {
     color: white;
-    margin-bottom: 10px;
+    font-size: 18px;
+    margin: 0;
 }
 
-header p {
-    color: #ddd;
-}
 
-nav {
+/* ===================================
+   NAVIGATION
+=================================== */
+
+.header-content nav {
+    grid-column: 3;
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
     gap: 10px;
-    margin-bottom: 15px;
+    margin: 0;
+    align-self: start;
+    justify-self: end;
 }
 
+
+/* NAVIGATION LINKS */
+
 nav a {
-    color: white;
+    color: black;
     text-decoration: none;
 }
 
+
+/* YELLOW NAVIGATION BUTTONS */
+
 nav button {
-    padding: 10px 15px;
-    background-color: #444;
-    color: white;
-    border: none;
-    border-radius: 5px;
+    padding: 12px 15px;
+    min-width: 90px;
+    min-height: 45px;
+    background-color: #ffd700;
+    color: black;
+    border: 2px solid #d4a900;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
 }
+
+
+/* BUTTON HOVER */
 
 nav button:hover {
-    background-color: #666;
+    background-color: #ffbf00;
+    transform: scale(1.05);
 }
 
+
+/* ===================================
+   USER GREETING
+=================================== */
+
 .username {
-    color: #333;
+    color: #fff4a3;
     text-align: center;
     margin: 30px 0;
     font-size: 24px;
+    text-shadow: 1px 2px 3px black;
 }
+
+
+/* ===================================
+   CATEGORY GRID
+=================================== */
 
 .categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     margin-top: 25px;
+    align-items: stretch;
 }
+
+
+/* ===================================
+   YELLOW CATEGORY BOXES
+=================================== */
 
 .card-section {
-    background-color: white;
-    padding: 20px;
-    min-height: 180px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    background-color: #ffd700;
+    padding: 30px;
+    min-height: 400px;
+    height: 100%;
+    border: 3px solid #d4a900;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
+
+
+/* CATEGORY HOVER */
 
 .card-section:hover {
+    background-color: #ffdf40;
     transform: translateY(-4px);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
 }
+
+
+/* CATEGORY TEXT */
 
 .card-section h2 {
-    color: #333;
+    color: black;
+    font-size: 24px;
 }
 
+.card-section p {
+    color: black;
+    font-size: 16px;
+}
+
+
+/* CATEGORY LINKS */
+
 .card-section-link {
+    display: block;
+    height: 100%;
+    min-width: 0;
     color: inherit;
     text-decoration: none;
 }
 
+
+/* ===================================
+   GIF CONTAINERS
+=================================== */
+
 .gif-container {
     display: flex;
     justify-content: center;
-    margin-top: 40px;
+    align-items: center;
+    margin-top: 15px;
     width: 100%;
 }
 
+
+/* GIF SIZES */
+
 .gif-container img {
-    width: 250px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    object-fit: contain;
     border-radius: 10px;
+}
+
+
+/* CART AND ORDER HISTORY BLENDING */
+
+.cart-gif img,
+.history-gif img {
+    mix-blend-mode: multiply;
+}
+
+
+/* INVENTORY ORIGINAL COLORS */
+
+.inventory-gif img {
+    mix-blend-mode: normal;
+}
+
+
+/* ===================================
+   GOLD SHIMMER ANIMATION
+=================================== */
+
+@keyframes goldGleam {
+
+    0% {
+        background-position: 100% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+
+/* ===================================
+   TABLET AND MOBILE SUPPORT
+=================================== */
+
+@media (max-width: 800px) {
+
+    .header-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .header-title {
+        grid-column: 1;
+        text-align: center;
+    }
+
+    .header-title h1 {
+        font-size: 28px;
+    }
+
+    .header-content nav {
+        grid-column: 1;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* SMALL SCREEN SUPPORT */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .username {
+        font-size: 20px;
+    }
+
+    .header-title h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* ===================================
+   ACCESSIBILITY
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body {
+        animation: none;
+        background-position: center;
+    }
 }
